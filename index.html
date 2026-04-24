@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EFG Discord Community</title>
+    <style>
+        /* Reset default margins/paddings */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Base styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: #e67e22;
+        }
+
+        /* Header styles */
+        header {
+            background-color: #f39c12;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        header .logo img {
+            width: 80px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin: 0 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* Hero Section */
+        #home {
+            height: 100vh;
+            background: url('https://source.unsplash.com/1600x900/?tech,animation') no-repeat center center/cover;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        #home h1 {
+            font-size: 60px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        #home p {
+            font-size: 22px;
+            margin: 10px 0;
+        }
+
+        .cta-btn {
+            background-color: #e67e22;
+            color: white;
+            padding: 15px 40px;
+            font-size: 20px;
+            border-radius: 50px;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(231, 126, 34, 0.4);
+        }
+
+        .cta-btn:hover {
+            background-color: #d35400;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(231, 126, 34, 0.5);
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* About Section */
+        #about {
+            padding: 60px 20px;
+            background-color: #f39c12;
+            color: white;
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        #about h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        #about p {
+            font-size: 18px;
+            line-height: 1.6;
+            text-align: justify;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Giveaways Section */
+        #giveaways {
+            padding: 80px 20px;
+            background-color: #f5f5f5;
+        }
+
+        #giveaways h2 {
+            text-align: center;
+            font-size: 36px;
+            color: #e67e22;
+            margin-bottom: 20px;
+        }
+
+        .giveaway-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .giveaway-item {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            transform: translateY(0);
+        }
+
+        .giveaway-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .giveaway-item h3 {
+            font-size: 24px;
+            color: #e67e22;
+            margin-bottom: 15px;
+        }
+
+        .giveaway-item p {
+            font-size: 16px;
+            color: #333;
+        }
+
+        /* Money Section */
+        #money {
+            padding: 80px 20px;
+            background-color: #d35400;
+            color: white;
+        }
+
+        #money h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        #money p {
+            font-size: 18px;
+            line-height: 1.6;
+            text-align: justify;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Community Section */
+        #community {
+            padding: 80px 20px;
+            background-color: #e74c3c;
+            color: white;
+            text-align: center;
+        }
+
+        #community h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        #community p {
+            font-size: 18px;
+            line-height: 1.6;
+            text-align: justify;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #34495e;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        footer a {
+            color: #e67e22;
+            font-weight: bold;
+        }
+
+        /* Keyframe Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsiveness */
+        @media (max-width: 768px) {
+            #giveaways .giveaway-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="https://cdn.discordapp.com/attachments/1497310626673070271/1497312317266985031/static_6.png?ex=69ed1043&is=69ebbec3&hm=4fcdc28aa11b7ba09769317570604a1c6ad796adebd03f882707f5dfe0341a27&" alt="EFG Logo">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#giveaways">Giveaways</a></li>
+                <li><a href="#money">Earn Money</a></li>
+                <li><a href="#community">Community</a></li>
+                <li><a href="https://discord.gg/rG6ZGJKVR9" target="_blank">Join Discord</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home">
+        <h1>Welcome to EFG – Your Discord Community for Giveaways and Free Money!</h1>
+        <p>Join now to participate in exciting giveaways and discover unique ways to earn money for free.</p>
+        <a href="https://discord.gg/rG6ZGJKVR9" class="cta-btn">Join Now</a>
+    </section>
+
+    <section id="about">
+        <h2>About Us</h2>
+        <p>EFG is a vibrant, active community where you can participate in giveaways, learn new ways to earn free money, and meet like-minded people. We have a friendly and helpful community that's always ready to support you!</p>
+        <p>Our Discord bot and various tools are here to make it fun and easy for you to earn rewards, connect with others, and enjoy exclusive benefits – all for free!</p>
+    </section>
+
+    <section id="giveaways">
+        <h2>Current Giveaways</h2>
+        <div class="giveaway-list">
+            <div class="giveaway-item">
+                <h3>Giveaway 1</h3>
+                <p>Join now and win amazing prizes! Participate in this exciting giveaway and stand a chance to grab some cool rewards.</p>
+            </div>
+            <div class="giveaway-item">
+                <h3>Giveaway 2</h3>
+                <p>This is another awesome giveaway. Don’t miss out on your chance to win some incredible prizes!</p>
+            </div>
+            <div class="giveaway-item">
+                <h3>Giveaway 3</h3>
+                <p>We have a third giveaway with various fantastic prizes for our community members. Join us and win big!</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="money">
+        <h2>How to Earn Money</h2>
+        <p>At EFG, there are multiple ways to earn money for free! Whether it's through our Discord bot, participating in community events, or completing fun tasks, there are plenty of opportunities to earn.</p>
+        <p>Get active, complete tasks, and unlock rewards to increase your earnings! It’s easy, fun, and 100% free.</p>
+    </section>
+
+    <section id="community">
+        <h2>Our Community</h2>
+        <p>Join a supportive, diverse community of like-minded individuals who share interests, collaborate on projects, and help each other out. Our members come from all over the world to chat, play, and learn together!</p>
+        <p>We encourage new members to join, share experiences, and get involved in fun activities. Be part of something great!</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 EFG Discord Community. All rights reserved.</p>
+        <p>Visit our <a href="https://discord.gg/rG6ZGJKVR9" target="_blank">Discord Server</a> for more information.</p>
+    </footer>
+</body>
+
+</html>
