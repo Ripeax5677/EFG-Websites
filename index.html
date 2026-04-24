@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EFG Discord Community</title>
+<title>EFG Community</title>
 
 <style>
 html {
@@ -19,42 +18,38 @@ html {
 
 body {
     font-family: Arial, sans-serif;
+    overflow-x: hidden;
 }
 
 /* HEADER */
 header {
-    background-color: #f39c12;
-    padding: 15px 30px;
+    background: #f39c12;
+    padding: 20px;
     position: sticky;
     top: 0;
     z-index: 1000;
 }
 
-nav ul {
+nav {
     display: flex;
-    list-style: none;
     justify-content: center;
-}
-
-nav ul li {
-    margin: 0 15px;
 }
 
 nav a {
     color: white;
+    margin: 0 15px;
     font-weight: bold;
 }
 
-/* SECTION */
+/* SECTIONS */
 section {
-    padding: 100px 20px;
+    padding: 80px 20px;
     text-align: center;
 }
 
-/* HERO */
 #home {
     height: 100vh;
-    background: linear-gradient(to right, #f39c12, #e67e22);
+    background: linear-gradient(135deg,#f39c12,#e67e22);
     color: white;
     display: flex;
     flex-direction: column;
@@ -62,20 +57,25 @@ section {
 }
 
 /* COLORS */
-#about { background: #f39c12; color: white; }
-#giveaways { background: #fff; }
-#money { background: #d35400; color: white; }
-#community { background: #e74c3c; color: white; }
-#simulator { background: #2c3e50; color: white; }
+#about { background:#f39c12; color:white; }
+#giveaways { background:#ffffff; }
+#money { background:#d35400; color:white; }
+#community { background:#e74c3c; color:white; }
+#simulator { background:#2c3e50; color:white; }
 
 /* BUTTON */
 .btn {
-    background: #e67e22;
-    padding: 12px 25px;
-    border-radius: 30px;
-    color: white;
-    margin-top: 20px;
     display: inline-block;
+    padding: 12px 30px;
+    background: #e67e22;
+    color: white;
+    border-radius: 30px;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #d35400;
 }
 
 /* SIMULATOR */
@@ -87,100 +87,168 @@ section {
     margin: auto;
 }
 
+/* CHEST */
 .chest {
-    font-size: 60px;
-    margin: 20px;
+    width: 140px;
+    height: 110px;
+    margin: 20px auto;
+    position: relative;
+    cursor: pointer;
 }
 
-.opening {
-    animation: shake 0.5s;
+.base {
+    width: 100%;
+    height: 60%;
+    background: #8b5a2b;
+    position: absolute;
+    bottom: 0;
+    border-radius: 0 0 10px 10px;
 }
 
-@keyframes shake {
-    25% {transform: rotate(10deg);}
-    50% {transform: rotate(-10deg);}
-    75% {transform: rotate(10deg);}
+.lid {
+    width: 100%;
+    height: 40%;
+    background: #a0522d;
+    position: absolute;
+    top: 0;
+    border-radius: 10px 10px 0 0;
+    transform-origin: bottom;
+    transition: transform 0.4s;
+}
+
+.open .lid {
+    transform: rotateX(-120deg);
+}
+
+/* DROP ANIMATION */
+.drop {
+    animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+    0% {transform: scale(0); opacity:0;}
+    80% {transform: scale(1.2);}
+    100% {transform: scale(1);}
 }
 
 /* RARITY */
-.common { color: #2ecc71; }
-.gems { color: #3498db; }
-.rare { color: gold; text-shadow: 0 0 10px gold; }
-.epic { color: #ff66ff; text-shadow: 0 0 15px #ff66ff; }
-.titanic { color: red; text-shadow: 0 0 30px red; }
+.common { color:#2ecc71; }
+.gems { color:#3498db; }
+.rare { color:gold; text-shadow:0 0 10px gold; }
+.epic { color:#ff66ff; text-shadow:0 0 15px #ff66ff; }
+.titanic { color:red; text-shadow:0 0 30px red; }
 
+/* GLOW */
+.epic, .rare, .titanic {
+    animation: glow 1s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow:0 0 10px currentColor; }
+    to { text-shadow:0 0 25px currentColor; }
+}
+
+/* FLASH */
+.flash {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:white;
+    opacity:0;
+    pointer-events:none;
+}
+
+.flash.active {
+    animation: flashAnim 0.4s;
+}
+
+@keyframes flashAnim {
+    0% {opacity:1;}
+    100% {opacity:0;}
+}
+
+/* FOOTER */
 footer {
-    background: #34495e;
-    color: white;
-    padding: 20px;
+    background:#34495e;
+    color:white;
+    padding:20px;
 }
 </style>
 </head>
 
 <body>
 
+<div id="flash" class="flash"></div>
+
+<audio id="openSound" src="https://www.myinstants.com/media/sounds/chest-open.mp3"></audio>
+<audio id="boomSound" src="https://www.myinstants.com/media/sounds/explosion.mp3"></audio>
+
 <header>
 <nav>
-<ul>
-<li><a href="#home">Home</a></li>
-<li><a href="#about">About</a></li>
-<li><a href="#giveaways">Giveaways</a></li>
-<li><a href="#money">Earn</a></li>
-<li><a href="#community">Community</a></li>
-<li><a href="#simulator">Chest Simulator</a></li>
-</ul>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#giveaways">Giveaways</a>
+<a href="#money">Earn</a>
+<a href="#community">Community</a>
+<a href="#simulator">Chest Simulator</a>
 </nav>
 </header>
 
-<!-- HOME -->
 <section id="home">
-<h1>EFG Community</h1>
-<p>Giveaways, Gems & Fun</p>
-<a href="#simulator" class="btn">Open Simulator</a>
+<h1>EFG Discord Community</h1>
+<p>Join giveaways, earn gems and have fun!</p>
+<a class="btn" href="https://discord.gg/rG6ZGJKVR9" target="_blank">Join Discord</a>
 </section>
 
-<!-- ABOUT -->
 <section id="about">
-<h2>About</h2>
-<p>Join our Discord community and have fun earning rewards.</p>
+<h2>About Us</h2>
+<p>Active community with events, rewards and fun.</p>
+<a class="btn" href="https://discord.gg/rG6ZGJKVR9" target="_blank">Join Now</a>
 </section>
 
-<!-- GIVEAWAYS -->
 <section id="giveaways">
 <h2>Giveaways</h2>
-<p>Participate in exciting giveaways and win rewards.</p>
+<p>Daily giveaways with great rewards.</p>
+<a class="btn" href="https://discord.gg/rG6ZGJKVR9" target="_blank">Enter Giveaways</a>
 </section>
 
-<!-- MONEY -->
 <section id="money">
 <h2>Earn Gems</h2>
-<p>Earn gems by entering giveaways, chatting and trading.</p>
+<p>Earn by entering giveaways, chatting and trading.</p>
+<a class="btn" href="https://discord.gg/rG6ZGJKVR9" target="_blank">Start Earning</a>
 </section>
 
-<!-- COMMUNITY -->
 <section id="community">
 <h2>Community</h2>
-<p>Meet people, trade and have fun together.</p>
+<p>Meet, trade and have fun together.</p>
+<a class="btn" href="https://discord.gg/rG6ZGJKVR9" target="_blank">Join Community</a>
 </section>
 
-<!-- SIMULATOR -->
 <section id="simulator">
 <h2>🎁 Chest Simulator</h2>
 
 <div class="sim-box">
-<div id="chest" class="chest">🎁</div>
 
+<div class="chest" onclick="openChest()">
+<div class="lid"></div>
+<div class="base"></div>
+</div>
+
+<p>Amount (1 - 50,000)</p>
 <input type="number" id="amount" min="1" max="50000" value="1">
 
 <br><br>
-<button class="btn" onclick="openChest()">Open</button>
+<button class="btn" onclick="openChest()">Open Chest</button>
 
 <div id="result"></div>
+
 </div>
 </section>
 
 <footer>
-<p>© 2026 EFG</p>
+<p>© 2026 EFG Community</p>
 </footer>
 
 <script>
@@ -191,33 +259,38 @@ function getReward() {
     if (r < 65) return {text:"10,000 Gems", class:"gems"};
     if (r < 75) return {text:"500 XP", class:"common"};
     if (r < 85) return {text:"25,000 Gems", class:"gems"};
-    if (r < 88) return {text:"Rainbow Huge", class:"epic"};
+    if (r < 88) return {text:"🌈 Rainbow Huge", class:"epic"};
     if (r < 91) return {text:"10,000 XP", class:"common"};
     if (r < 92) return {text:"300,000 Gems", class:"rare"};
-    if (r < 92.1) return {text:"Titanic", class:"titanic"};
+    if (r < 92.1) return {text:"🚀 Titanic", class:"titanic"};
 
     return {text:"Nothing", class:"common"};
 }
 
 function openChest() {
     let amount = parseInt(document.getElementById("amount").value);
-    let chest = document.getElementById("chest");
+    let chest = document.querySelector(".chest");
     let result = document.getElementById("result");
+    let flash = document.getElementById("flash");
+
+    document.getElementById("openSound").play();
 
     if (amount < 1 || amount > 50000) {
         result.innerHTML = "Invalid amount!";
         return;
     }
 
-    chest.classList.add("opening");
+    chest.classList.add("open");
 
     setTimeout(() => {
-        chest.classList.remove("opening");
-
         let rewards = {};
+        let titanicDrop = false;
 
         for (let i = 0; i < amount; i++) {
             let drop = getReward();
+
+            if (drop.class === "titanic") titanicDrop = true;
+
             rewards[drop.text] = {
                 count: (rewards[drop.text]?.count || 0) + 1,
                 class: drop.class
@@ -225,14 +298,30 @@ function openChest() {
         }
 
         let output = "<h3>Results:</h3>";
+
         for (let key in rewards) {
             let r = rewards[key];
-            output += `<div class="${r.class}">${key} x${r.count}</div>`;
+            output += `<div class="drop ${r.class}">${key} x${r.count}</div>`;
+        }
+
+        if (titanicDrop) {
+            document.getElementById("boomSound").play();
+            flash.classList.add("active");
+
+            output = `<div class="titanic drop">🚀 TITANIC DROP!!!</div>` + output;
+
+            setTimeout(() => {
+                flash.classList.remove("active");
+            }, 400);
         }
 
         result.innerHTML = output;
 
-    }, 500);
+        setTimeout(() => {
+            chest.classList.remove("open");
+        }, 800);
+
+    }, 400);
 }
 </script>
 
