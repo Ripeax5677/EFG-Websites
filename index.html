@@ -2,326 +2,239 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EFG Discord Community</title>
-    <style>
-        /* Reset default margins/paddings */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EFG Discord Community</title>
 
-        /* Base styles */
-        body {
-            font-family: 'Arial', sans-serif;
-            background-color: #f5f5f5;
-            color: #333;
-            overflow-x: hidden;
-        }
+<style>
+html {
+    scroll-behavior: smooth;
+}
 
-        h1, h2, h3 {
-            color: #333;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        a {
-            text-decoration: none;
-            color: #e67e22;
-        }
+body {
+    font-family: Arial, sans-serif;
+}
 
-        /* Header styles */
-        header {
-            background-color: #f39c12;
-            padding: 20px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
+/* HEADER */
+header {
+    background-color: #f39c12;
+    padding: 15px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
 
-        header .logo img {
-            width: 80px;
-        }
+nav ul {
+    display: flex;
+    list-style: none;
+    justify-content: center;
+}
 
-        nav ul {
-            list-style: none;
-            display: flex;
-        }
+nav ul li {
+    margin: 0 15px;
+}
 
-        nav ul li {
-            margin: 0 20px;
-        }
+nav a {
+    color: white;
+    font-weight: bold;
+}
 
-        nav ul li a {
-            color: white;
-            font-weight: bold;
-            font-size: 16px;
-        }
+/* SECTION */
+section {
+    padding: 100px 20px;
+    text-align: center;
+}
 
-        /* Hero Section */
-        #home {
-            height: 100vh;
-            background: url('https://source.unsplash.com/1600x900/?tech,animation') no-repeat center center/cover;
-            color: white;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            animation: fadeIn 1s ease-out;
-        }
+/* HERO */
+#home {
+    height: 100vh;
+    background: linear-gradient(to right, #f39c12, #e67e22);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
 
-        #home h1 {
-            font-size: 60px;
-            font-weight: bold;
-            margin-bottom: 20px;
-            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
-        }
+/* COLORS */
+#about { background: #f39c12; color: white; }
+#giveaways { background: #fff; }
+#money { background: #d35400; color: white; }
+#community { background: #e74c3c; color: white; }
+#simulator { background: #2c3e50; color: white; }
 
-        #home p {
-            font-size: 22px;
-            margin: 10px 0;
-        }
+/* BUTTON */
+.btn {
+    background: #e67e22;
+    padding: 12px 25px;
+    border-radius: 30px;
+    color: white;
+    margin-top: 20px;
+    display: inline-block;
+}
 
-        .cta-btn {
-            background-color: #e67e22;
-            color: white;
-            padding: 15px 40px;
-            font-size: 20px;
-            border-radius: 50px;
-            margin-top: 20px;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(231, 126, 34, 0.4);
-        }
+/* SIMULATOR */
+.sim-box {
+    background: rgba(255,255,255,0.1);
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 500px;
+    margin: auto;
+}
 
-        .cta-btn:hover {
-            background-color: #d35400;
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(231, 126, 34, 0.5);
-        }
+.chest {
+    font-size: 60px;
+    margin: 20px;
+}
 
-        /* Smooth Scroll */
-        html {
-            scroll-behavior: smooth;
-        }
+.opening {
+    animation: shake 0.5s;
+}
 
-        /* About Section */
-        #about {
-            padding: 60px 20px;
-            background-color: #f39c12;
-            color: white;
-            text-align: center;
-            animation: fadeInUp 1s ease-out;
-        }
+@keyframes shake {
+    25% {transform: rotate(10deg);}
+    50% {transform: rotate(-10deg);}
+    75% {transform: rotate(10deg);}
+}
 
-        #about h2 {
-            font-size: 36px;
-            margin-bottom: 20px;
-        }
+/* RARITY */
+.common { color: #2ecc71; }
+.gems { color: #3498db; }
+.rare { color: gold; text-shadow: 0 0 10px gold; }
+.epic { color: #ff66ff; text-shadow: 0 0 15px #ff66ff; }
+.titanic { color: red; text-shadow: 0 0 30px red; }
 
-        #about p {
-            font-size: 18px;
-            line-height: 1.6;
-            text-align: justify;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        /* Giveaways Section */
-        #giveaways {
-            padding: 80px 20px;
-            background-color: #f5f5f5;
-        }
-
-        #giveaways h2 {
-            text-align: center;
-            font-size: 36px;
-            color: #e67e22;
-            margin-bottom: 20px;
-        }
-
-        .giveaway-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .giveaway-item {
-            background-color: #fff;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
-            transform: translateY(0);
-        }
-
-        .giveaway-item:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
-        }
-
-        .giveaway-item h3 {
-            font-size: 24px;
-            color: #e67e22;
-            margin-bottom: 15px;
-        }
-
-        .giveaway-item p {
-            font-size: 16px;
-            color: #333;
-        }
-
-        /* Money Section */
-        #money {
-            padding: 80px 20px;
-            background-color: #d35400;
-            color: white;
-        }
-
-        #money h2 {
-            text-align: center;
-            font-size: 36px;
-            margin-bottom: 20px;
-        }
-
-        #money p {
-            font-size: 18px;
-            line-height: 1.6;
-            text-align: justify;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        /* Community Section */
-        #community {
-            padding: 80px 20px;
-            background-color: #e74c3c;
-            color: white;
-            text-align: center;
-        }
-
-        #community h2 {
-            font-size: 36px;
-            margin-bottom: 20px;
-        }
-
-        #community p {
-            font-size: 18px;
-            line-height: 1.6;
-            text-align: justify;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        /* Footer */
-        footer {
-            background-color: #34495e;
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
-
-        footer a {
-            color: #e67e22;
-            font-weight: bold;
-        }
-
-        /* Keyframe Animations */
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-
-            to {
-                opacity: 1;
-            }
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Responsiveness */
-        @media (max-width: 768px) {
-            #giveaways .giveaway-list {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+footer {
+    background: #34495e;
+    color: white;
+    padding: 20px;
+}
+</style>
 </head>
 
 <body>
-    <header>
-        <div class="logo">
-            <img src="https://cdn.discordapp.com/attachments/1497310626673070271/1497312317266985031/static_6.png?ex=69ed1043&is=69ebbec3&hm=4fcdc28aa11b7ba09769317570604a1c6ad796adebd03f882707f5dfe0341a27&" alt="EFG Logo">
-        </div>
-        <nav>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About Us</a></li>
-                <li><a href="#giveaways">Giveaways</a></li>
-                <li><a href="#money">Earn Money</a></li>
-                <li><a href="#community">Community</a></li>
-                <li><a href="https://discord.gg/rG6ZGJKVR9" target="_blank">Join Discord</a></li>
-            </ul>
-        </nav>
-    </header>
 
-    <section id="home">
-        <h1>Welcome to EFG – Your Discord Community for Giveaways and Free Money!</h1>
-        <p>Join now to participate in exciting giveaways and discover unique ways to earn money for free.</p>
-        <a href="https://discord.gg/rG6ZGJKVR9" class="cta-btn">Join Now</a>
-    </section>
+<header>
+<nav>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#giveaways">Giveaways</a></li>
+<li><a href="#money">Earn</a></li>
+<li><a href="#community">Community</a></li>
+<li><a href="#simulator">Chest Simulator</a></li>
+</ul>
+</nav>
+</header>
 
-    <section id="about">
-        <h2>About Us</h2>
-        <p>EFG is a vibrant, active community where you can participate in giveaways, learn new ways to earn free money, and meet like-minded people. We have a friendly and helpful community that's always ready to support you!</p>
-        <p>Our Discord bot and various tools are here to make it fun and easy for you to earn rewards, connect with others, and enjoy exclusive benefits – all for free!</p>
-    </section>
+<!-- HOME -->
+<section id="home">
+<h1>EFG Community</h1>
+<p>Giveaways, Gems & Fun</p>
+<a href="#simulator" class="btn">Open Simulator</a>
+</section>
 
-    <section id="giveaways">
-        <h2>Current Giveaways</h2>
-        <div class="giveaway-list">
-            <div class="giveaway-item">
-                <h3>Giveaway 1</h3>
-                <p>Join now and win amazing prizes! Participate in this exciting giveaway and stand a chance to grab some cool rewards.</p>
-            </div>
-            <div class="giveaway-item">
-                <h3>Giveaway 2</h3>
-                <p>This is another awesome giveaway. Don’t miss out on your chance to win some incredible prizes!</p>
-            </div>
-            <div class="giveaway-item">
-                <h3>Giveaway 3</h3>
-                <p>We have a third giveaway with various fantastic prizes for our community members. Join us and win big!</p>
-            </div>
-        </div>
-    </section>
+<!-- ABOUT -->
+<section id="about">
+<h2>About</h2>
+<p>Join our Discord community and have fun earning rewards.</p>
+</section>
 
-    <section id="money">
-        <h2>How to Earn Money</h2>
-        <p>At EFG, there are multiple ways to earn money for free! Whether it's through our Discord bot, participating in community events, or completing fun tasks, there are plenty of opportunities to earn.</p>
-        <p>Get active, complete tasks, and unlock rewards to increase your earnings! It’s easy, fun, and 100% free.</p>
-    </section>
+<!-- GIVEAWAYS -->
+<section id="giveaways">
+<h2>Giveaways</h2>
+<p>Participate in exciting giveaways and win rewards.</p>
+</section>
 
-    <section id="community">
-        <h2>Our Community</h2>
-        <p>Join a supportive, diverse community of like-minded individuals who share interests, collaborate on projects, and help each other out. Our members come from all over the world to chat, play, and learn together!</p>
-        <p>We encourage new members to join, share experiences, and get involved in fun activities. Be part of something great!</p>
-    </section>
+<!-- MONEY -->
+<section id="money">
+<h2>Earn Gems</h2>
+<p>Earn gems by entering giveaways, chatting and trading.</p>
+</section>
 
-    <footer>
-        <p>&copy; 2026 EFG Discord Community. All rights reserved.</p>
-        <p>Visit our <a href="https://discord.gg/rG6ZGJKVR9" target="_blank">Discord Server</a> for more information.</p>
-    </footer>
+<!-- COMMUNITY -->
+<section id="community">
+<h2>Community</h2>
+<p>Meet people, trade and have fun together.</p>
+</section>
+
+<!-- SIMULATOR -->
+<section id="simulator">
+<h2>🎁 Chest Simulator</h2>
+
+<div class="sim-box">
+<div id="chest" class="chest">🎁</div>
+
+<input type="number" id="amount" min="1" max="50000" value="1">
+
+<br><br>
+<button class="btn" onclick="openChest()">Open</button>
+
+<div id="result"></div>
+</div>
+</section>
+
+<footer>
+<p>© 2026 EFG</p>
+</footer>
+
+<script>
+function getReward() {
+    let r = Math.random() * 100;
+
+    if (r < 40) return {text:"300 XP", class:"common"};
+    if (r < 65) return {text:"10,000 Gems", class:"gems"};
+    if (r < 75) return {text:"500 XP", class:"common"};
+    if (r < 85) return {text:"25,000 Gems", class:"gems"};
+    if (r < 88) return {text:"Rainbow Huge", class:"epic"};
+    if (r < 91) return {text:"10,000 XP", class:"common"};
+    if (r < 92) return {text:"300,000 Gems", class:"rare"};
+    if (r < 92.1) return {text:"Titanic", class:"titanic"};
+
+    return {text:"Nothing", class:"common"};
+}
+
+function openChest() {
+    let amount = parseInt(document.getElementById("amount").value);
+    let chest = document.getElementById("chest");
+    let result = document.getElementById("result");
+
+    if (amount < 1 || amount > 50000) {
+        result.innerHTML = "Invalid amount!";
+        return;
+    }
+
+    chest.classList.add("opening");
+
+    setTimeout(() => {
+        chest.classList.remove("opening");
+
+        let rewards = {};
+
+        for (let i = 0; i < amount; i++) {
+            let drop = getReward();
+            rewards[drop.text] = {
+                count: (rewards[drop.text]?.count || 0) + 1,
+                class: drop.class
+            };
+        }
+
+        let output = "<h3>Results:</h3>";
+        for (let key in rewards) {
+            let r = rewards[key];
+            output += `<div class="${r.class}">${key} x${r.count}</div>`;
+        }
+
+        result.innerHTML = output;
+
+    }, 500);
+}
+</script>
+
 </body>
-
 </html>
