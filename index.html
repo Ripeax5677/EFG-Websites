@@ -3,327 +3,276 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EFG Community</title>
+<title>404NotFound - Project Discontinued</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-html {
-    scroll-behavior: smooth;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    overflow-x: hidden;
-}
-
-/* HEADER */
-header {
-    background: #f39c12;
-    padding: 20px;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-
-nav {
-    display: flex;
-    justify-content: center;
-}
-
-nav a {
-    color: white;
-    margin: 0 15px;
-    font-weight: bold;
-}
-
-/* SECTIONS */
-section {
-    padding: 80px 20px;
-    text-align: center;
-}
-
-#home {
-    height: 100vh;
-    background: linear-gradient(135deg,#f39c12,#e67e22);
-    color: white;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-/* COLORS */
-#about { background:#f39c12; color:white; }
-#giveaways { background:#ffffff; }
-#money { background:#d35400; color:white; }
-#community { background:#e74c3c; color:white; }
-#simulator { background:#2c3e50; color:white; }
-
-/* BUTTON */
-.btn {
-    display: inline-block;
-    padding: 12px 30px;
-    background: #e67e22;
-    color: white;
-    border-radius: 30px;
-    margin-top: 20px;
-    transition: 0.3s;
-}
-
-.btn:hover {
-    background: #d35400;
-}
-
-/* SIMULATOR */
-.sim-box {
-    background: rgba(255,255,255,0.1);
-    padding: 30px;
-    border-radius: 15px;
-    max-width: 500px;
-    margin: auto;
-}
-
-/* CHEST */
-.chest {
-    width: 140px;
-    height: 110px;
-    margin: 20px auto;
-    position: relative;
-    cursor: pointer;
-}
-
-.base {
-    width: 100%;
-    height: 60%;
-    background: #8b5a2b;
-    position: absolute;
-    bottom: 0;
-    border-radius: 0 0 10px 10px;
-}
-
-.lid {
-    width: 100%;
-    height: 40%;
-    background: #a0522d;
-    position: absolute;
-    top: 0;
-    border-radius: 10px 10px 0 0;
-    transform-origin: bottom;
-    transition: transform 0.4s;
-}
-
-.open .lid {
-    transform: rotateX(-120deg);
-}
-
-/* DROP ANIMATION */
-.drop {
-    animation: pop 0.4s ease;
-}
-
-@keyframes pop {
-    0% {transform: scale(0); opacity:0;}
-    80% {transform: scale(1.2);}
-    100% {transform: scale(1);}
-}
-
-/* RARITY */
-.common { color:#2ecc71; }
-.gems { color:#3498db; }
-.rare { color:gold; text-shadow:0 0 10px gold; }
-.epic { color:#ff66ff; text-shadow:0 0 15px #ff66ff; }
-.titanic { color:red; text-shadow:0 0 30px red; }
-
-/* GLOW */
-.epic, .rare, .titanic {
-    animation: glow 1s infinite alternate;
-}
-
-@keyframes glow {
-    from { text-shadow:0 0 10px currentColor; }
-    to { text-shadow:0 0 25px currentColor; }
-}
-
-/* FLASH */
-.flash {
-    position: fixed;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    background:white;
-    opacity:0;
-    pointer-events:none;
-}
-
-.flash.active {
-    animation: flashAnim 0.4s;
-}
-
-@keyframes flashAnim {
-    0% {opacity:1;}
-    100% {opacity:0;}
-}
-
-/* FOOTER */
-footer {
-    background:#34495e;
+body{
+    font-family:'Inter',sans-serif;
+    background:#0a0a0a;
     color:white;
-    padding:20px;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+.background{
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at top left,#2563eb33 0%,transparent 35%),
+        radial-gradient(circle at bottom right,#06b6d433 0%,transparent 35%),
+        #0a0a0a;
+    z-index:-1;
+}
+
+.container{
+    width:min(1100px,90%);
+    margin:auto;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.card{
+    width:100%;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    border-radius:30px;
+    padding:60px;
+    box-shadow:0 20px 60px rgba(0,0,0,.4);
+}
+
+.badge{
+    display:inline-block;
+    padding:10px 18px;
+    border-radius:999px;
+    background:rgba(59,130,246,.15);
+    border:1px solid rgba(59,130,246,.3);
+    color:#60a5fa;
+    font-weight:600;
+    margin-bottom:25px;
+}
+
+h1{
+    font-size:clamp(2.8rem,7vw,5rem);
+    font-weight:800;
+    line-height:1;
+    margin-bottom:20px;
+}
+
+.gradient{
+    background:linear-gradient(90deg,#60a5fa,#22d3ee);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+    max-width:800px;
+    margin:auto;
+    color:#cbd5e1;
+    font-size:1.1rem;
+    line-height:1.8;
+}
+
+.section{
+    margin-top:60px;
+}
+
+.section h2{
+    font-size:2rem;
+    margin-bottom:20px;
+}
+
+.pricing-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:20px;
+    margin-top:30px;
+}
+
+.box{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:20px;
+    padding:25px;
+    transition:.3s;
+}
+
+.box:hover{
+    transform:translateY(-5px);
+    border-color:#3b82f6;
+}
+
+.box h3{
+    color:#60a5fa;
+    margin-bottom:10px;
+}
+
+.box p{
+    color:#d1d5db;
+    line-height:1.7;
+}
+
+.payments{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+    margin-top:25px;
+}
+
+.payment{
+    padding:10px 16px;
+    border-radius:12px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.contact{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+    margin-top:30px;
+}
+
+.btn{
+    text-decoration:none;
+    color:white;
+    background:linear-gradient(90deg,#2563eb,#06b6d4);
+    padding:15px 25px;
+    border-radius:15px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+.discord{
+    margin-top:20px;
+    color:#cbd5e1;
+    font-size:1.05rem;
+}
+
+.footer{
+    margin-top:50px;
+    color:#64748b;
+    font-size:.9rem;
+}
+
+@media(max-width:768px){
+    .card{
+        padding:35px 25px;
+    }
 }
 </style>
 </head>
-
 <body>
 
-<div id="flash" class="flash"></div>
+<div class="background"></div>
 
-<audio id="openSound" src="https://www.myinstants.com/media/sounds/chest-open.mp3"></audio>
-<audio id="boomSound" src="https://www.myinstants.com/media/sounds/explosion.mp3"></audio>
+<section class="hero">
+    <div class="container">
+        <div class="card">
 
-<header>
-<nav>
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#giveaways">Giveaways</a>
-<a href="#money">Earn</a>
-<a href="#community">Community</a>
-<a href="#simulator">Chest Simulator</a>
-</nav>
-</header>
+            <div class="badge">
+                Project Discontinued
+            </div>
 
-<section id="home">
-<h1>EFG Discord Community</h1>
-<p>Join giveaways, earn gems and have fun!</p>
-<a class="btn" href="https://discord.gg/rG6ZGJKVR9" target="_blank">Join Discord</a>
+            <h1>
+                This Project Is <span class="gradient">Offline Forever</span>
+            </h1>
+
+            <p class="subtitle">
+                This website was originally created for EFG free of charge.
+                The development work, hosting, and domain costs were paid from my
+                personal funds. Unfortunately, the website was never presented
+                to the community and the effort behind the project was not acknowledged.
+                Because of this, support for the project has been permanently discontinued.
+            </p>
+
+            <div class="section">
+                <h2>Need Your Own Website?</h2>
+
+                <div class="pricing-grid">
+
+                    <div class="box">
+                        <h3>💻 Website Development</h3>
+                        <p>
+                            Custom websites starting at <strong>$1</strong>.
+                            Advanced projects and custom systems can range up
+                            to <strong>$500+</strong>.
+                        </p>
+                    </div>
+
+                    <div class="box">
+                        <h3>🌐 Domain Registration</h3>
+                        <p>
+                            Domains start at <strong>$1/year</strong> and can
+                            reach <strong>$999/year</strong> depending on
+                            availability and extension.
+                        </p>
+                    </div>
+
+                    <div class="box">
+                        <h3>⚡ Fast Delivery</h3>
+                        <p>
+                            Personal support, custom solutions,
+                            modern designs and competitive pricing.
+                        </p>
+                    </div>
+
+                </div>
+
+                <h2 style="margin-top:50px;">Accepted Payments</h2>
+
+                <div class="payments">
+                    <div class="payment">Litecoin (LTC)</div>
+                    <div class="payment">Solana (SOL)</div>
+                    <div class="payment">USDT (TRON)</div>
+                    <div class="payment">Robux</div>
+                    <div class="payment">Pet Simulator 99</div>
+                    <div class="payment">More Cryptocurrencies</div>
+                </div>
+
+                <div class="contact">
+                    <a class="btn" href="mailto:support@404notfound.bar">
+                        📧 support@404notfound.bar
+                    </a>
+
+                    <a class="btn" href="https://404notfound.bar">
+                        🌐 404notfound.bar
+                    </a>
+                </div>
+
+                <div class="discord">
+                    💬 Discord: <strong>404notfound____._</strong>
+                </div>
+
+                <div class="footer">
+                    © 2026 404NotFound.bar • Affordable Websites • Domains • Hosting
+                </div>
+
+            </div>
+
+        </div>
+    </div>
 </section>
-
-<section id="about">
-<h2>About Us</h2>
-<p>Active community with events, rewards and fun.</p>
-<a class="btn" href="https://discord.gg/rG6ZGJKVR9" target="_blank">Join Now</a>
-</section>
-
-<section id="giveaways">
-<h2>Giveaways</h2>
-<p>Daily giveaways with great rewards.</p>
-<a class="btn" href="https://discord.gg/rG6ZGJKVR9" target="_blank">Enter Giveaways</a>
-</section>
-
-<section id="money">
-<h2>Earn Gems</h2>
-<p>Earn by entering giveaways, chatting and trading.</p>
-<a class="btn" href="https://discord.gg/rG6ZGJKVR9" target="_blank">Start Earning</a>
-</section>
-
-<section id="community">
-<h2>Community</h2>
-<p>Meet, trade and have fun together.</p>
-<a class="btn" href="https://discord.gg/rG6ZGJKVR9" target="_blank">Join Community</a>
-</section>
-
-<section id="simulator">
-<h2>🎁 Chest Simulator</h2>
-
-<div class="sim-box">
-
-<div class="chest" onclick="openChest()">
-<div class="lid"></div>
-<div class="base"></div>
-</div>
-
-<p>Amount (1 - 50,000)</p>
-<input type="number" id="amount" min="1" max="50000" value="1">
-
-<br><br>
-<button class="btn" onclick="openChest()">Open Chest</button>
-
-<div id="result"></div>
-
-</div>
-</section>
-
-<footer>
-<p>© 2026 EFG Community</p>
-</footer>
-
-<script>
-function getReward() {
-    let r = Math.random() * 100;
-
-    if (r < 40) return {text:"300 XP", class:"common"};
-    if (r < 65) return {text:"10,000 Gems", class:"gems"};
-    if (r < 75) return {text:"500 XP", class:"common"};
-    if (r < 85) return {text:"25,000 Gems", class:"gems"};
-    if (r < 88) return {text:"🌈 Rainbow Huge", class:"epic"};
-    if (r < 91) return {text:"10,000 XP", class:"common"};
-    if (r < 92) return {text:"300,000 Gems", class:"rare"};
-    if (r < 92.1) return {text:"🚀 Titanic", class:"titanic"};
-
-    return {text:"Nothing", class:"common"};
-}
-
-function openChest() {
-    let amount = parseInt(document.getElementById("amount").value);
-    let chest = document.querySelector(".chest");
-    let result = document.getElementById("result");
-    let flash = document.getElementById("flash");
-
-    document.getElementById("openSound").play();
-
-    if (amount < 1 || amount > 50000) {
-        result.innerHTML = "Invalid amount!";
-        return;
-    }
-
-    chest.classList.add("open");
-
-    setTimeout(() => {
-        let rewards = {};
-        let titanicDrop = false;
-
-        for (let i = 0; i < amount; i++) {
-            let drop = getReward();
-
-            if (drop.class === "titanic") titanicDrop = true;
-
-            rewards[drop.text] = {
-                count: (rewards[drop.text]?.count || 0) + 1,
-                class: drop.class
-            };
-        }
-
-        let output = "<h3>Results:</h3>";
-
-        for (let key in rewards) {
-            let r = rewards[key];
-            output += `<div class="drop ${r.class}">${key} x${r.count}</div>`;
-        }
-
-        if (titanicDrop) {
-            document.getElementById("boomSound").play();
-            flash.classList.add("active");
-
-            output = `<div class="titanic drop">🚀 TITANIC DROP!!!</div>` + output;
-
-            setTimeout(() => {
-                flash.classList.remove("active");
-            }, 400);
-        }
-
-        result.innerHTML = output;
-
-        setTimeout(() => {
-            chest.classList.remove("open");
-        }, 800);
-
-    }, 400);
-}
-</script>
 
 </body>
 </html>
